@@ -220,154 +220,160 @@
 
     <script>
         (function() {
-            // ========== 日本語データ ==========
+            // ========== ★ ここにあなたの写真を設定してください ★ ==========
+            // mediaUrl には、あなたが所有する画像ファイルのパス（例: "images/namba-udon.jpg"）や
+            // インターネット上の画像URLを入れてください。
+            // 画像は index.html と同じフォルダに images フォルダを作り、その中に保存することをお勧めします。
+            // =================================================================
+
+            // ---------- 日本語データ ----------
             const spotsDataJp = [
                 {
                     name: "なんばうどん",
                     description: "南海通り赤い看板が目印。きざみうどん360円～とコスパ最強の老舗。細麺とやや濃いめの出汁が特徴。",
-                    mediaUrl: "　https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/85/17/8b/photo0jpg.jpg?w=500&h=-1&s=1",  // 差し替え推奨
+                    mediaUrl: "images/namba-udon.jpg",   // ← あなたの写真ファイル名に変更してください
                     linkUrl: "https://www.google.com/maps/search/なんばうどん+大阪"
                 },
                 {
                     name: "松屋 (なんば店)",
                     description: "セルフ方式で朝6:30から営業。油かすうどん490円が名物。カスの旨味と出汁が絡む一杯。",
-                    mediaUrl: "https://picsum.photos/id/102/300/200?grayscale",
+                    mediaUrl: "images/matsuya-namba.jpg", // ← あなたの写真ファイル名に変更
                     linkUrl: "https://www.google.com/maps/search/松屋+なんば店+大阪"
                 },
                 {
                     name: "麺匠の心つくし つるとんたん 宗右衛門町店",
                     description: "創作うどんのパイオニア。大ぶり器と深夜営業が魅力。バターうどんなど個性豊かなメニュー。",
-                    mediaUrl: "https://picsum.photos/id/103/300/200?grayscale",
+                    mediaUrl: "images/tsurutontan.jpg",   // ← あなたの写真ファイル名に変更
                     linkUrl: "https://www.google.com/maps/search/つるとんたん+宗右衛門町+大阪"
                 },
                 {
                     name: "道頓堀 今井",
                     description: "きつねうどん発祥の店とも言われる老舗。上品な出汁と落ち着いた雰囲気でちょっと贅沢な一杯を。",
-                    mediaUrl: "https://picsum.photos/id/104/300/200?grayscale",
+                    mediaUrl: "images/imai-dotonbori.jpg", // ← あなたの写真ファイル名に変更
                     linkUrl: "https://www.google.com/maps/search/道頓堀+今井+大阪"
                 },
                 {
                     name: "かすうどん 新世界あぶらや",
                     description: "新世界で最安級！かけうどん150円～。朝8時から営業で通天閣観光前の朝食にも。",
-                    mediaUrl: "https://picsum.photos/id/105/300/200?grayscale",
+                    mediaUrl: "images/aburaya-shinsekai.jpg", // ← あなたの写真ファイル名に変更
                     linkUrl: "https://www.google.com/maps/search/かすうどん+新世界あぶらや+大阪"
                 },
                 {
                     name: "三吉うどん",
                     description: "通天閣ふもとで創業50年以上の立ち食い名店。かけうどん170円、天ぷらそば280円。",
-                    mediaUrl: "https://picsum.photos/id/106/300/200?grayscale",
+                    mediaUrl: "images/miyoshi-udon.jpg",   // ← あなたの写真ファイル名に変更
                     linkUrl: "https://www.google.com/maps/search/三吉うどん+大阪"
                 },
                 {
                     name: "松屋うどん (萩之茶屋)",
                     description: "萩之茶屋商店街の中にある地域密着型のうどん店。新世界からも徒歩圏内。",
-                    mediaUrl: "https://picsum.photos/id/107/300/200?grayscale",
+                    mediaUrl: "images/matsuya-haginochaya.jpg", // ← あなたの写真ファイル名に変更
                     linkUrl: "https://www.google.com/maps/search/松屋うどん+萩之茶屋+大阪"
                 },
                 {
                     name: "玉出うどん",
                     description: "玉出駅前で夜遅くまで営業。メニュー豊富な大衆うどん店。",
-                    mediaUrl: "https://picsum.photos/id/108/300/200?grayscale",
+                    mediaUrl: "images/tamade-udon.jpg",    // ← あなたの写真ファイル名に変更
                     linkUrl: "https://www.google.com/maps/search/玉出うどん+大阪"
                 },
                 {
                     name: "さぬきうどん 香川西村",
                     description: "讃岐うどんの流れを汲む、コシの強い麺が特徴。",
-                    mediaUrl: "https://picsum.photos/id/109/300/200?grayscale",
+                    mediaUrl: "images/kagawa-nishimura.jpg", // ← あなたの写真ファイル名に変更
                     linkUrl: "https://www.google.com/maps/search/さぬきうどん+香川西村+大阪"
                 },
                 {
                     name: "資さんうどん 南津守店",
                     description: "北九州発祥の人気チェーン。甘めの肉ごぼううどんが看板メニュー。",
-                    mediaUrl: "https://picsum.photos/id/110/300/200?grayscale",
+                    mediaUrl: "images/sukesan-minamitsumori.jpg", // ← あなたの写真ファイル名に変更
                     linkUrl: "https://www.google.com/maps/search/資さんうどん+南津守+大阪"
                 },
                 {
                     name: "饂飩 (うどん) 四国",
                     description: "うどん百名店選出の実力店。麺2玉まで無料増量サービスあり。",
-                    mediaUrl: "https://picsum.photos/id/111/300/200?grayscale",
+                    mediaUrl: "images/udon-shikoku.jpg",    // ← あなたの写真ファイル名に変更
                     linkUrl: "https://www.google.com/maps/search/饂飩+四国+大阪"
                 },
                 {
                     name: "めんたいおかか",
                     description: "地元で人気のうどん・そば店。",
-                    mediaUrl: "https://picsum.photos/id/112/300/200?grayscale",
+                    mediaUrl: "images/mentai-okaka.jpg",    // ← あなたの写真ファイル名に変更
                     linkUrl: "https://www.google.com/maps/search/めんたいおかか+大阪"
                 }
             ];
 
-            // ========== 英語データ ==========
+            // ---------- 英語データ ----------
             const spotsDataEn = [
                 {
                     name: "Namba Udon",
                     description: "Famous for 'kizami udon' from ¥360. Thin noodles and slightly strong broth. A long-established bargain spot.",
-                    mediaUrl: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/85/17/8b/photo0jpg.jpg?w=500&h=-1&s=1",
+                    mediaUrl: "images/namba-udon.jpg",       // ← 日本語と同じ写真でOKなら同じファイル名に
                     linkUrl: "https://www.google.com/maps/search/Namba+Udon+Osaka"
                 },
                 {
                     name: "Matsuya (Namba)",
                     description: "Self-service style open from 6:30am. Specialty 'aburakasu udon' ¥490 – deep-fried beef fat trimmings in broth.",
-                    mediaUrl: "https://picsum.photos/id/102/300/200",
+                    mediaUrl: "images/matsuya-namba.jpg",
                     linkUrl: "https://www.google.com/maps/search/Matsuya+Namba+Osaka"
                 },
                 {
                     name: "Tsurutontan Sōemonchō",
                     description: "Creative udon pioneer. Huge bowls, late hours. Try butter udon or other unique flavors.",
-                    mediaUrl: "https://picsum.photos/id/103/300/200",
+                    mediaUrl: "images/tsurutontan.jpg",
                     linkUrl: "https://www.google.com/maps/search/Tsurutontan+Soemoncho+Osaka"
                 },
                 {
                     name: "Dōtonbori Imai",
                     description: "Historic shop said to be the birthplace of kitsune udon. Elegant broth in a calm atmosphere.",
-                    mediaUrl: "https://picsum.photos/id/104/300/200",
+                    mediaUrl: "images/imai-dotonbori.jpg",
                     linkUrl: "https://www.google.com/maps/search/Dotonbori+Imai+Osaka"
                 },
                 {
                     name: "Aburaya (Shinsekai)",
                     description: "One of the cheapest in Shinsekai! Kake udon from ¥150. Open from 8am, perfect before Tsūtenkaku visit.",
-                    mediaUrl: "https://picsum.photos/id/105/300/200",
+                    mediaUrl: "images/aburaya-shinsekai.jpg",
                     linkUrl: "https://www.google.com/maps/search/Aburaya+Shinsekai+Osaka"
                 },
                 {
                     name: "Miyoshi Udon",
                     description: "Standing noodle bar at the foot of Tsūtenkaku for over 50 years. Kake udon ¥170, tempura soba ¥280.",
-                    mediaUrl: "https://picsum.photos/id/106/300/200",
+                    mediaUrl: "images/miyoshi-udon.jpg",
                     linkUrl: "https://www.google.com/maps/search/Miyoshi+Udon+Osaka"
                 },
                 {
                     name: "Matsuya Udon (Haginochaya)",
                     description: "Local favorite in Haginochaya shopping street, within walking distance from Shinsekai.",
-                    mediaUrl: "https://picsum.photos/id/107/300/200",
+                    mediaUrl: "images/matsuya-haginochaya.jpg",
                     linkUrl: "https://www.google.com/maps/search/Matsuya+Udon+Haginochaya+Osaka"
                 },
                 {
                     name: "Tamade Udon",
                     description: "Open until late near Tamade Station. Extensive menu, popular with locals.",
-                    mediaUrl: "https://picsum.photos/id/108/300/200",
+                    mediaUrl: "images/tamade-udon.jpg",
                     linkUrl: "https://www.google.com/maps/search/Tamade+Udon+Osaka"
                 },
                 {
                     name: "Sanuki Udon Kagawa Nishimura",
                     description: "Follows the Sanuki udon tradition with firm, chewy noodles.",
-                    mediaUrl: "https://picsum.photos/id/109/300/200",
+                    mediaUrl: "images/kagawa-nishimura.jpg",
                     linkUrl: "https://www.google.com/maps/search/Sanuki+Udon+Kagawa+Nishimura+Osaka"
                 },
                 {
                     name: "Sukesan Udon Minamitsumori",
                     description: "Popular chain originating in Kitakyushu. Signature sweet & savory meat gobō udon.",
-                    mediaUrl: "https://picsum.photos/id/110/300/200",
+                    mediaUrl: "images/sukesan-minamitsumori.jpg",
                     linkUrl: "https://www.google.com/maps/search/Sukesan+Udon+Minamitsumori+Osaka"
                 },
                 {
                     name: "Udon Shikoku",
                     description: "Selected for 'Udon Hyakumeiten'. Free noodle refill (up to 2 servings).",
-                    mediaUrl: "https://picsum.photos/id/111/300/200",
+                    mediaUrl: "images/udon-shikoku.jpg",
                     linkUrl: "https://www.google.com/maps/search/Udon+Shikoku+Osaka"
                 },
                 {
                     name: "Mentai Okaka",
                     description: "Popular local udon & soba shop.",
-                    mediaUrl: "https://picsum.photos/id/112/300/200",
+                    mediaUrl: "images/mentai-okaka.jpg",
                     linkUrl: "https://www.google.com/maps/search/Mentai+Okaka+Osaka"
                 }
             ];
