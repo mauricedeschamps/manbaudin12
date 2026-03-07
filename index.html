@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>大阪うどん12選｜Osaka Udon 12 Spots</title>
     <!-- PWA マニフェスト（data URI埋め込み） -->
-    <!-- アプリ名・テーマカラー・アイコンはお好みで変更可 -->
     <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E5%A4%A7%E9%98%AA%E3%81%86%E3%81%A9%E3%82%9312%E9%81%B8%22%2C%22short_name%22%3A%22Udon12%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23121212%22%2C%22theme_color%22%3A%22%23b88b4a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%23322f2b%27%2F%253E%253Ctext%2520x%3D%2750%27%2520y%3D%2770%27%2520font-size%3D%2770%27%2520text-anchor%3D%27middle%27%2520fill%3D%27%23e3b37c%27%2520font-family%3D%27system-ui%2C%2520sans-serif%27%253E%F0%9F%8D%9C%EF%B8%8F%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%2C%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20512%20512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27100%27%2520fill%3D%27%23322f2b%27%2F%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27350%27%2520font-size%3D%27350%27%2520text-anchor%3D%27middle%27%2520fill%3D%27%23e3b37c%27%2520font-family%3D%27system-ui%2C%2520sans-serif%27%253E%F0%9F%8D%9C%EF%B8%8F%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23322f2b'/%3E%3Ctext x='50' y='70' font-size='70' text-anchor='middle' fill='%23e3b37c' font-family='system-ui, sans-serif'%3E🍜%3C/text%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23322f2b'/%3E%3Ctext x='50' y='70' font-size='70' text-anchor='middle' fill='%23e3b37c' font-family='system-ui, sans-serif'%3E🍜%3C/text%3E%3C/svg%3E">
@@ -115,9 +114,23 @@
             margin-bottom: 12px;
             background: #333;
             object-fit: cover;
+            display: block; /* 余白除去 */
         }
         body.light-mode .card .media {
             background: #ddd;
+        }
+        /* 画像読み込み失敗時のフォールバック表示（プレースホルダー） */
+        .card .media.placeholder {
+            background: #2a2a2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b88b4a;
+            font-size: 3rem;
+        }
+        body.light-mode .card .media.placeholder {
+            background: #e0e0e0;
+            color: #8b6c47;
         }
         .card h2 {
             font-size: 1.5rem;
@@ -220,84 +233,84 @@
 
     <script>
         (function() {
-            // ========== ★ ここにあなたの写真を設定してください ★ ==========
-            // mediaUrl には、あなたが所有する画像ファイルのパス（例: "images/namba-udon.jpg"）や
-            // インターネット上の画像URLを入れてください。
-            // 画像は index.html と同じフォルダに images フォルダを作り、その中に保存することをお勧めします。
-            // =================================================================
+            // ========== 画像のベースディレクトリ（必要に応じて変更） ==========
+            const IMAGE_BASE = 'images/';  // スラッシュで終わること
 
-            // ---------- 日本語データ ----------
+            // ========== フォールバック用のデータURI（うどんアイコン） ==========
+            const FALLBACK_IMAGE = 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' rx=\'16\' fill=\'%23333\'/%3E%3Ctext x=\'50\' y=\'70\' font-size=\'60\' text-anchor=\'middle\' fill=\'%23b88b4a\' font-family=\'system-ui, sans-serif\'%3E🍜%3C/text%3E%3C/svg%3E';
+
+            // ---------- 日本語データ（mediaUrlにはファイル名のみ指定） ----------
             const spotsDataJp = [
                 {
                     name: "なんばうどん",
                     description: "南海通り赤い看板が目印。きざみうどん360円～とコスパ最強の老舗。細麺とやや濃いめの出汁が特徴。",
-                    mediaUrl: "images/namba-udon.jpg",   // ← あなたの写真ファイル名に変更してください
+                    mediaUrl: "namba-udon.jpg",   // ← 実際のファイル名に合わせる
                     linkUrl: "https://www.google.com/maps/search/なんばうどん+大阪"
                 },
                 {
                     name: "松屋 (なんば店)",
                     description: "セルフ方式で朝6:30から営業。油かすうどん490円が名物。カスの旨味と出汁が絡む一杯。",
-                    mediaUrl: "images/matsuya-namba.jpg", // ← あなたの写真ファイル名に変更
+                    mediaUrl: "matsuya-namba.jpg",
                     linkUrl: "https://www.google.com/maps/search/松屋+なんば店+大阪"
                 },
                 {
                     name: "麺匠の心つくし つるとんたん 宗右衛門町店",
                     description: "創作うどんのパイオニア。大ぶり器と深夜営業が魅力。バターうどんなど個性豊かなメニュー。",
-                    mediaUrl: "images/tsurutontan.jpg",   // ← あなたの写真ファイル名に変更
+                    mediaUrl: "tsurutontan.jpg",
                     linkUrl: "https://www.google.com/maps/search/つるとんたん+宗右衛門町+大阪"
                 },
                 {
                     name: "道頓堀 今井",
                     description: "きつねうどん発祥の店とも言われる老舗。上品な出汁と落ち着いた雰囲気でちょっと贅沢な一杯を。",
-                    mediaUrl: "images/imai-dotonbori.jpg", // ← あなたの写真ファイル名に変更
+                    mediaUrl: "imai-dotonbori.jpg",
                     linkUrl: "https://www.google.com/maps/search/道頓堀+今井+大阪"
                 },
                 {
                     name: "かすうどん 新世界あぶらや",
                     description: "新世界で最安級！かけうどん150円～。朝8時から営業で通天閣観光前の朝食にも。",
-                    mediaUrl: "images/aburaya-shinsekai.jpg", // ← あなたの写真ファイル名に変更
+                    mediaUrl: "aburaya-shinsekai.jpg",
                     linkUrl: "https://www.google.com/maps/search/かすうどん+新世界あぶらや+大阪"
                 },
                 {
                     name: "三吉うどん",
                     description: "通天閣ふもとで創業50年以上の立ち食い名店。かけうどん170円、天ぷらそば280円。",
-                    mediaUrl: "images/miyoshi-udon.jpg",   // ← あなたの写真ファイル名に変更
+                    mediaUrl: "miyoshi-udon.jpg",
                     linkUrl: "https://www.google.com/maps/search/三吉うどん+大阪"
                 },
                 {
                     name: "松屋うどん (萩之茶屋)",
                     description: "萩之茶屋商店街の中にある地域密着型のうどん店。新世界からも徒歩圏内。",
-                    mediaUrl: "images/matsuya-haginochaya.jpg", // ← あなたの写真ファイル名に変更
+                    mediaUrl: "matsuya-haginochaya.jpg",
                     linkUrl: "https://www.google.com/maps/search/松屋うどん+萩之茶屋+大阪"
                 },
                 {
                     name: "玉出うどん",
                     description: "玉出駅前で夜遅くまで営業。メニュー豊富な大衆うどん店。",
-                    mediaUrl: "images/tamade-udon.jpg",    // ← あなたの写真ファイル名に変更
+                    mediaUrl: "tamade-udon.jpg",
                     linkUrl: "https://www.google.com/maps/search/玉出うどん+大阪"
                 },
                 {
                     name: "さぬきうどん 香川西村",
                     description: "讃岐うどんの流れを汲む、コシの強い麺が特徴。",
-                    mediaUrl: "images/kagawa-nishimura.jpg", // ← あなたの写真ファイル名に変更
+                    mediaUrl: "kagawa-nishimura.jpg",
                     linkUrl: "https://www.google.com/maps/search/さぬきうどん+香川西村+大阪"
                 },
                 {
                     name: "資さんうどん 南津守店",
                     description: "北九州発祥の人気チェーン。甘めの肉ごぼううどんが看板メニュー。",
-                    mediaUrl: "images/sukesan-minamitsumori.jpg", // ← あなたの写真ファイル名に変更
+                    mediaUrl: "sukesan-minamitsumori.jpg",
                     linkUrl: "https://www.google.com/maps/search/資さんうどん+南津守+大阪"
                 },
                 {
                     name: "饂飩 (うどん) 四国",
                     description: "うどん百名店選出の実力店。麺2玉まで無料増量サービスあり。",
-                    mediaUrl: "images/udon-shikoku.jpg",    // ← あなたの写真ファイル名に変更
+                    mediaUrl: "udon-shikoku.jpg",
                     linkUrl: "https://www.google.com/maps/search/饂飩+四国+大阪"
                 },
                 {
                     name: "めんたいおかか",
                     description: "地元で人気のうどん・そば店。",
-                    mediaUrl: "images/mentai-okaka.jpg",    // ← あなたの写真ファイル名に変更
+                    mediaUrl: "mentai-okaka.jpg",
                     linkUrl: "https://www.google.com/maps/search/めんたいおかか+大阪"
                 }
             ];
@@ -307,80 +320,79 @@
                 {
                     name: "Namba Udon",
                     description: "Famous for 'kizami udon' from ¥360. Thin noodles and slightly strong broth. A long-established bargain spot.",
-                    mediaUrl: "images/namba-udon.jpg",       // ← 日本語と同じ写真でOKなら同じファイル名に
+                    mediaUrl: "namba-udon.jpg",
                     linkUrl: "https://www.google.com/maps/search/Namba+Udon+Osaka"
                 },
                 {
                     name: "Matsuya (Namba)",
                     description: "Self-service style open from 6:30am. Specialty 'aburakasu udon' ¥490 – deep-fried beef fat trimmings in broth.",
-                    mediaUrl: "images/matsuya-namba.jpg",
+                    mediaUrl: "matsuya-namba.jpg",
                     linkUrl: "https://www.google.com/maps/search/Matsuya+Namba+Osaka"
                 },
                 {
                     name: "Tsurutontan Sōemonchō",
                     description: "Creative udon pioneer. Huge bowls, late hours. Try butter udon or other unique flavors.",
-                    mediaUrl: "images/tsurutontan.jpg",
+                    mediaUrl: "tsurutontan.jpg",
                     linkUrl: "https://www.google.com/maps/search/Tsurutontan+Soemoncho+Osaka"
                 },
                 {
                     name: "Dōtonbori Imai",
                     description: "Historic shop said to be the birthplace of kitsune udon. Elegant broth in a calm atmosphere.",
-                    mediaUrl: "images/imai-dotonbori.jpg",
+                    mediaUrl: "imai-dotonbori.jpg",
                     linkUrl: "https://www.google.com/maps/search/Dotonbori+Imai+Osaka"
                 },
                 {
                     name: "Aburaya (Shinsekai)",
                     description: "One of the cheapest in Shinsekai! Kake udon from ¥150. Open from 8am, perfect before Tsūtenkaku visit.",
-                    mediaUrl: "images/aburaya-shinsekai.jpg",
+                    mediaUrl: "aburaya-shinsekai.jpg",
                     linkUrl: "https://www.google.com/maps/search/Aburaya+Shinsekai+Osaka"
                 },
                 {
                     name: "Miyoshi Udon",
                     description: "Standing noodle bar at the foot of Tsūtenkaku for over 50 years. Kake udon ¥170, tempura soba ¥280.",
-                    mediaUrl: "images/miyoshi-udon.jpg",
+                    mediaUrl: "miyoshi-udon.jpg",
                     linkUrl: "https://www.google.com/maps/search/Miyoshi+Udon+Osaka"
                 },
                 {
                     name: "Matsuya Udon (Haginochaya)",
                     description: "Local favorite in Haginochaya shopping street, within walking distance from Shinsekai.",
-                    mediaUrl: "images/matsuya-haginochaya.jpg",
+                    mediaUrl: "matsuya-haginochaya.jpg",
                     linkUrl: "https://www.google.com/maps/search/Matsuya+Udon+Haginochaya+Osaka"
                 },
                 {
                     name: "Tamade Udon",
                     description: "Open until late near Tamade Station. Extensive menu, popular with locals.",
-                    mediaUrl: "images/tamade-udon.jpg",
+                    mediaUrl: "tamade-udon.jpg",
                     linkUrl: "https://www.google.com/maps/search/Tamade+Udon+Osaka"
                 },
                 {
                     name: "Sanuki Udon Kagawa Nishimura",
                     description: "Follows the Sanuki udon tradition with firm, chewy noodles.",
-                    mediaUrl: "images/kagawa-nishimura.jpg",
+                    mediaUrl: "kagawa-nishimura.jpg",
                     linkUrl: "https://www.google.com/maps/search/Sanuki+Udon+Kagawa+Nishimura+Osaka"
                 },
                 {
                     name: "Sukesan Udon Minamitsumori",
                     description: "Popular chain originating in Kitakyushu. Signature sweet & savory meat gobō udon.",
-                    mediaUrl: "images/sukesan-minamitsumori.jpg",
+                    mediaUrl: "sukesan-minamitsumori.jpg",
                     linkUrl: "https://www.google.com/maps/search/Sukesan+Udon+Minamitsumori+Osaka"
                 },
                 {
                     name: "Udon Shikoku",
                     description: "Selected for 'Udon Hyakumeiten'. Free noodle refill (up to 2 servings).",
-                    mediaUrl: "images/udon-shikoku.jpg",
+                    mediaUrl: "udon-shikoku.jpg",
                     linkUrl: "https://www.google.com/maps/search/Udon+Shikoku+Osaka"
                 },
                 {
                     name: "Mentai Okaka",
                     description: "Popular local udon & soba shop.",
-                    mediaUrl: "images/mentai-okaka.jpg",
+                    mediaUrl: "mentai-okaka.jpg",
                     linkUrl: "https://www.google.com/maps/search/Mentai+Okaka+Osaka"
                 }
             ];
 
             // ========== 設定 ==========
-            const multilingual = true;      // 2カ国語表示を有効化
-            let currentLang = 'en';          // 初期言語（'en' or 'jp'）
+            let currentLang = 'en';   // 'en' or 'jp'
             let currentTheme = 'dark';
 
             // ========== DOM要素 ==========
@@ -395,20 +407,34 @@
                 return currentLang === 'en' ? spotsDataEn : spotsDataJp;
             }
 
+            // 画像エラーハンドリング
+            function handleImageError(imgElement, altText) {
+                console.warn(`画像読み込み失敗: ${imgElement.src} は存在しません。フォールバック表示します。`);
+                // クラスを追加してスタイルを変更（プレースホルダー表示）
+                imgElement.classList.add('placeholder');
+                // 元のsrcをデータURIに差し替え（または背景のみの表示にするため、altを利用）
+                // ここではシンプルにsrcをフォールバック画像に差し替え
+                imgElement.src = FALLBACK_IMAGE;
+                // 以降エラーがループしないようにonerrorを削除
+                imgElement.onerror = null;
+                // altは元の店名を設定（アクセシビリティ）
+                imgElement.alt = altText + ' (画像なし)';
+            }
+
             // カード描画
             function renderSpots() {
                 const data = getCurrentData();
-                // タイトル切替
                 titleEl.textContent = currentLang === 'en' ? 'Osaka Udon 12 Spots' : '大阪うどん12選';
 
                 let html = '';
                 data.forEach(item => {
+                    const fullImageUrl = IMAGE_BASE + item.mediaUrl;
                     const buttonHtml = item.linkUrl 
                         ? `<a class="link-button" href="${item.linkUrl}" target="_blank" rel="noopener noreferrer">${currentLang === 'en' ? 'View on Map' : '地図で見る'}</a>` 
                         : '';
                     html += `
                         <div class="card">
-                            <img class="media" src="${item.mediaUrl}" alt="${item.name}" loading="lazy">
+                            <img class="media" src="${fullImageUrl}" alt="${item.name}" loading="lazy" onerror="handleImageError(this, '${item.name}')">
                             <h2>${item.name}</h2>
                             <p>${item.description}</p>
                             ${buttonHtml}
@@ -416,8 +442,10 @@
                     `;
                 });
                 container.innerHTML = html;
-                // 言語ボタンのテキスト更新
                 langBtn.innerHTML = currentLang === 'en' ? '🇯🇵 JP' : '🇬🇧 EN';
+
+                // 画像エラーハンドラをグローバルに関数として公開（onerrorから呼べるように）
+                window.handleImageError = handleImageError;
             }
 
             // テーマ切替
@@ -446,7 +474,7 @@
             // 初期描画
             renderSpots();
 
-            // PWA: サービスワーカー登録
+            // PWA: サービスワーカー登録（お好みでコメントアウト可）
             if ('serviceWorker' in navigator) {
                 window.addEventListener('load', () => {
                     navigator.serviceWorker.register('sw.js')
